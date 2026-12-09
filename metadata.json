@@ -1,0 +1,6 @@
+{
+  "name": "PC Remote Connect",
+  "description": "Android-to-Windows PC remote-control monorepo with Expo React Native mobile app, Node.js Windows PC Agent, and shared JavaScript protocol.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

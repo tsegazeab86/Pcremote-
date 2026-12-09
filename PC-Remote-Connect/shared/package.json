@@ -1,0 +1,26 @@
+{
+  "name": "@pc-remote-connect/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./constants/connectionStatus": "./constants/connectionStatus.js",
+    "./constants/errorCodes": "./constants/errorCodes.js",
+    "./constants/messageTypes": "./constants/messageTypes.js",
+    "./protocols/protocol": "./protocols/protocol.js",
+    "./protocols/cryptoSession": "./protocols/cryptoSession.js",
+    "./protocols/bluetooth/BluetoothProtocol": "./protocols/bluetooth/BluetoothProtocol.js",
+    "./protocols/bluetooth/BluetoothMessages": "./protocols/bluetooth/BluetoothMessages.js",
+    "./protocols/bluetooth/BluetoothValidation": "./protocols/bluetooth/BluetoothValidation.js",
+    "./validation/schemas": "./validation/schemas.js"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "tweetnacl": "^1.0.3",
+    "zod": "^3.24.2"
+  }
+}

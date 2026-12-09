@@ -1,0 +1,27 @@
+{
+  "name": "@pc-remote-connect/pc-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@pc-remote-connect/shared": "file:../shared",
+    "express": "^4.21.2",
+    "koffi": "^3.4.1",
+    "qrcode": "^1.5.4",
+    "sharp": "^0.35.6",
+    "systeminformation": "^5.33.3",
+    "tweetnacl": "^1.0.3",
+    "ws": "^8.23.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "optionalDependencies": {
+    "@stoprocent/bleno": "^0.13.1"
+  }
+}

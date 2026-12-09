@@ -1,0 +1,25 @@
+{
+  "name": "pc-remote-connect",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PC Remote Connect - Android-to-Windows remote control monorepo (JavaScript ES6+)",
+  "scripts": {
+    "mobile:start": "npm --prefix mobile run start",
+    "mobile:android": "npm --prefix mobile run android",
+    "mobile:web": "npm --prefix mobile run web",
+    "mobile:doctor": "npm --prefix mobile run doctor",
+    "mobile:test": "npm --prefix mobile run test",
+    "agent:start": "npm --prefix pc-agent run start",
+    "agent:test": "npm --prefix pc-agent run test",
+    "shared:test": "npm --prefix shared run test",
+    "check:js-only": "node scripts/check-js-only.js",
+    "check:syntax": "node scripts/check-syntax.js",
+    "check:maintenance": "node scripts/check-maintenance.js",
+    "benchmark": "node scripts/benchmark-stage12.mjs",
+    "check": "npm run check:js-only && npm run check:syntax && npm run check:maintenance && npm run shared:test && npm run agent:test && npm run mobile:test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

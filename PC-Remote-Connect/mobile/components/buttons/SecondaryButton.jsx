@@ -1,0 +1,6 @@
+import React from 'react';
+import { BaseButton } from './BaseButton';
+
+export function SecondaryButton(props) {
+  return <BaseButton variant="secondary" {...props} />;
+}
