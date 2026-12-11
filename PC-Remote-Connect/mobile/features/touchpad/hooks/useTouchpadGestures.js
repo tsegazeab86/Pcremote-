@@ -148,7 +148,6 @@ export function useTouchpadGestures() {
   const gesture = useMemo(() => {
     const singleTap = Gesture.Tap()
       .numberOfTaps(1)
-      .maxPointers(1)
       .maxDistance(GESTURE_THRESHOLDS.MAX_TAP_DISTANCE_PX)
       .onEnd((_e, success) => {
         if (success) {
@@ -158,7 +157,6 @@ export function useTouchpadGestures() {
 
     const doubleTap = Gesture.Tap()
       .numberOfTaps(2)
-      .maxPointers(1)
       .maxDistance(GESTURE_THRESHOLDS.MAX_TAP_DISTANCE_PX + 2)
       .maxDelay(GESTURE_THRESHOLDS.DOUBLE_TAP_MAX_DELAY_MS)
       .onEnd((_e, success) => {
@@ -170,7 +168,6 @@ export function useTouchpadGestures() {
     const twoFingerTap = Gesture.Tap()
       .numberOfTaps(1)
       .minPointers(2)
-      .maxPointers(2)
       .maxDistance(GESTURE_THRESHOLDS.TWO_FINGER_TAP_MAX_DISTANCE_PX)
       .enabled(twoFingerRightClickEnabled)
       .onEnd((_e, success) => {

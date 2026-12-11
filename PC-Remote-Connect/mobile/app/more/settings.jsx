@@ -35,7 +35,7 @@ import {
   SecondaryButton,
   OutlineButton,
   GradientButton,
-  Badge,
+  ConnectionBadge,
   Modal,
   BottomSheet,
   ConfirmationDialog,
@@ -253,8 +253,8 @@ export default function SettingsScreen() {
             <Text style={[theme.typography.bodySmall, { color: theme.colors.secondaryText }]}>
               {t('settings.compatStatusLabel')}
             </Text>
-            <Badge
-              variant={runtimeCompat.protocolCompatible ? 'success' : 'error'}
+            <ConnectionBadge
+              status={runtimeCompat.protocolCompatible ? 'CONNECTED' : 'FAILED'}
               label={
                 runtimeCompat.protocolCompatible
                   ? t('settings.compatOk')
