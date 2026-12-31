@@ -5,7 +5,7 @@ import { preferencesStorage } from '../services/storage';
 export const usePreferencesStore = create(
   persist(
     (set) => ({
-      themePreference: 'dark', // 'dark' | 'light' | 'system'
+      themePreference: 'light', // 'dark' | 'light' | 'system'
       language: 'en', // 'en' | 'am'
       hapticsEnabled: true,
       animationsEnabled: true,
@@ -19,6 +19,16 @@ export const usePreferencesStore = create(
     }),
     {
       name: 'pc-remote-connect-preferences',
+      version: 3,
+      migrate: (persistedState, version) => {
+        if (version < 3) {
+          return {
+            ...persistedState,
+            themePreference: 'light',
+          };
+        }
+        return persistedState;
+      },
       storage: createJSONStorage(() => preferencesStorage),
       partialize: (state) => ({
         themePreference: state.themePreference,
@@ -28,6 +38,7 @@ export const usePreferencesStore = create(
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {
+          state.setThemePreference('light');
           state.setHasHydrated(true);
         }
       },
