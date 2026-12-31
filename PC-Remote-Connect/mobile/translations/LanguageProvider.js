@@ -1,9 +1,13 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { en } from './en';
 import { am } from './am';
+import { es } from './es';
+import { fr } from './fr';
+import { de } from './de';
+import { zh } from './zh';
 import { usePreferencesStore } from '../store/usePreferencesStore';
 
-const DICTIONARIES = { en, am };
+const DICTIONARIES = { en, am, es, fr, de, zh };
 
 function resolveKey(dict, keyPath) {
   const parts = String(keyPath).split('.');

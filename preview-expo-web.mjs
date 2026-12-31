@@ -36,9 +36,9 @@ function startBootstrapPlaceholder(port) {
     const server = http.createServer((_req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       res.end(
-        '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="3"><title>PC Remote Connect</title></head>' +
-          '<body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:#0b1020;color:#e2e8f0;font-family:sans-serif">' +
-          '<div style="text-align:center"><h2>PC Remote Connect</h2><p>Restoring Expo Web dependencies for Preview... Auto-refreshing shortly.</p></div>' +
+        '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="refresh" content="2"><title>PC Remote Connect</title></head>' +
+          '<body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:#FFFFFF;color:#0F172A;font-family:sans-serif">' +
+          '<div style="text-align:center"><h2>PC Remote Connect</h2><p>Starting Expo Web Preview server... Please wait.</p></div>' +
           '</body></html>'
       );
     });
@@ -52,30 +52,6 @@ const sharedDir = path.join(projectRoot, 'shared');
 const mobileDir = path.join(projectRoot, 'mobile');
 const expoBin = path.join(mobileDir, 'node_modules', '.bin', 'expo');
 const sharedModulesDir = path.join(sharedDir, 'node_modules');
-
-let activeChild = null;
-let exiting = false;
-
-function shutdown(signal) {
-  exiting = true;
-  if (activeChild?.pid) {
-    try {
-      process.kill(-activeChild.pid, signal);
-    } catch {
-      try {
-        activeChild.kill(signal);
-      } catch {
-        // Already exited
-      }
-    }
-  } else {
-    process.exit(0);
-  }
-}
-
-process.on('SIGINT', () => shutdown('SIGTERM'));
-process.on('SIGTERM', () => shutdown('SIGTERM'));
-process.on('SIGHUP', () => shutdown('SIGTERM'));
 
 async function main() {
   const needsShared = !fs.existsSync(sharedModulesDir);
@@ -95,14 +71,9 @@ async function main() {
     }
   }
 
-  if (exiting) {
-    process.exit(0);
-  }
-
-  activeChild = spawn(expoBin, ['start', '--web', '--port', String(port)], {
+  const child = spawn(expoBin, ['start', '--web', '--port', String(port)], {
     cwd: mobileDir,
-    stdio: ['ignore', 'inherit', 'inherit'],
-    detached: true,
+    stdio: 'inherit',
     env: {
       ...process.env,
       BROWSER: 'none',
@@ -110,7 +81,7 @@ async function main() {
     },
   });
 
-  activeChild.on('exit', (code, signal) => {
+  child.on('exit', (code, signal) => {
     if (signal) {
       process.exit(0);
     }

@@ -190,6 +190,10 @@ export default function SettingsScreen() {
             options={[
               { value: 'en', label: t('settings.languageEnglish') },
               { value: 'am', label: t('settings.languageAmharic') },
+              { value: 'es', label: t('settings.languageSpanish') },
+              { value: 'fr', label: t('settings.languageFrench') },
+              { value: 'de', label: t('settings.languageGerman') },
+              { value: 'zh', label: t('settings.languageChinese') },
             ]}
           />
         </View>
